@@ -1,0 +1,107 @@
+@import "tailwindcss";
+
+:root {
+  --beige: #f5f0e6;
+  --maroon: #800000;
+  --wood: #3e2723;
+  --gold: #c8a951;
+  --text: #1f130d;
+  --muted: #5b463b;
+  --panel: #f8f3ea;
+  --shadow: 0 18px 50px rgba(62, 39, 35, 0.14);
+  color-scheme: light;
+}
+
+:root.theme-dark {
+  --beige: #2b201b;
+  --maroon: #a23c3c;
+  --wood: #1c120f;
+  --gold: #d8c27a;
+  --text: #f5e9da;
+  --muted: #d1c2b2;
+  --panel: #241713;
+  --shadow: 0 18px 50px rgba(0, 0, 0, 0.32);
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--beige);
+  color: var(--text);
+  font-family: 'Poppins', system-ui, -apple-system, sans-serif;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  scroll-behavior: smooth;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+.font-serif {
+  font-family: 'Playfair Display', 'Times New Roman', serif;
+}
+
+.lux-shell {
+  background:
+    radial-gradient(circle at 20% 20%, rgba(200, 169, 81, 0.12), transparent 40%),
+    radial-gradient(circle at 80% 0%, rgba(128, 0, 0, 0.08), transparent 35%),
+    linear-gradient(135deg, var(--beige) 0%, #efe3d2 45%, var(--beige) 100%);
+}
+
+::selection {
+  background: rgba(128, 0, 0, 0.2);
+  color: #fff;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #e9dfd1;
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #a35a5a, #7a2727);
+  border-radius: 999px;
+}
+
+.shadow-gold {
+  box-shadow: var(--shadow);
+}
+
+.bg-beige {
+  background-color: var(--beige);
+}
+.bg-wood {
+  background-color: var(--wood);
+}
+.bg-maroon {
+  background-color: var(--maroon);
+}
+.text-maroon {
+  color: var(--maroon);
+}
+.text-gold {
+  color: var(--gold);
+}
+.border-maroon {
+  border-color: var(--maroon);
+}
+.border-gold {
+  border-color: var(--gold);
+}
+.bg-panel {
+  background-color: var(--panel);
+}
