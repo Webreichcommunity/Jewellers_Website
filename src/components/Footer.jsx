@@ -1,76 +1,104 @@
+import { Link } from 'react-router-dom';
 import { FaFacebook, FaInstagram, FaWhatsapp } from 'react-icons/fa';
-
-const links = [
-  { label: 'Home', href: '#home' },
-  { label: 'About', href: '#about' },
-  { label: 'Collection', href: '#collection' },
-  { label: 'Gallery', href: '#gallery' },
-  { label: 'Contact', href: '#contact' },
-];
+import VisitorCounter from './VisitorCounter';
+import { BUSINESS_INFO, NAV_LINKS, WHATSAPP_BASE } from '../data/siteContent';
 
 function Footer() {
   return (
-    <footer className="bg-wood text-[var(--beige)]">
-      <div className="mx-auto max-w-6xl px-6 py-12">
-        <div className="grid gap-8 md:grid-cols-4">
-          <div className="space-y-3">
-            <p className="text-sm uppercase tracking-[0.3em]" style={{ color: 'var(--gold)' }}>
-              S.S. Kharote
-            </p>
-            <h3 className="font-serif text-2xl text-white">Suvarnakar</h3>
-            <p className="text-white/80">
-              Premium gold, silver, and diamond jewellery crafted with hallmark assurance.
-            </p>
-          </div>
-          <div>
-            <h4 className="font-semibold text-lg">Quick links</h4>
-            <div className="mt-3 grid gap-2">
-              {links.map((item) => (
-                <a key={item.label} href={item.href} className="text-white/70 hover:text-white">
-                  {item.label}
-                </a>
-              ))}
+    <footer className="relative z-10 mt-8 border-t border-[#604133] bg-gradient-to-b from-[#20120f] via-[#160b09] to-[#0f0706] text-[#f5e6d2]">
+      <div className="mx-auto grid w-full gap-8 px-4 py-14 sm:px-6 lg:grid-cols-[1.3fr_0.9fr_1fr_0.9fr] lg:px-12">
+        <div className="space-y-2">
+          <div className='flex gap-2'>
+            <img src="/logo.png" alt={`${BUSINESS_INFO.name} logo`} className="h-12 w-auto object-contain" />
+            <div>
+              <p className="text-[10px] uppercase tracking-[0.2em] text-[#dca970] sm:tracking-[0.28em]">Premium Jewellery House</p>
+              <h3 className="text-xl font-semibold leading-tight text-[#f7ead8] sm:text-xl">{BUSINESS_INFO.name}</h3>
             </div>
           </div>
-          <div>
-            <h4 className="font-semibold text-lg">Reach us</h4>
-            <div className="mt-3 space-y-2 text-white/70">
-              <p>Gandhi Road, Akola, Maharashtra</p>
-              <a href="tel:+918888812345" className="block hover:text-white">
-                +91 88888 12345
-              </a>
-              <a href="mailto:care@sskharote.com" className="block hover:text-white">
-                care@sskharote.com
-              </a>
-            </div>
-          </div>
-          <div>
-            <h4 className="font-semibold text-lg">Social</h4>
-            <div className="mt-3 flex gap-3">
-              <a
-                href="https://wa.me/918888812345"
-                className="grid h-11 w-11 place-items-center rounded-full bg-white/10 text-[var(--gold)] hover:bg-[var(--gold)] hover:text-[var(--wood)] transition"
-              >
-                <FaWhatsapp />
-              </a>
-              <a
-                href="https://instagram.com"
-                className="grid h-11 w-11 place-items-center rounded-full bg-white/10 text-[var(--gold)] hover:bg-[var(--gold)] hover:text-[var(--wood)] transition"
-              >
-                <FaInstagram />
-              </a>
-              <a
-                href="https://facebook.com"
-                className="grid h-11 w-11 place-items-center rounded-full bg-white/10 text-[var(--gold)] hover:bg-[var(--gold)] hover:text-[var(--wood)] transition"
-              >
-                <FaFacebook />
-              </a>
-            </div>
+          <p className="max-w-md text-sm leading-7 text-[#ddc5aa]">
+            Premium jewellery destination in Akola for bridal, everyday, and investment-grade collections with transparent guidance.
+          </p>
+        </div>
+
+        <div>
+          <h4 className="text-2xl font-semibold text-[#f7e8d4]">Explore</h4>
+          <div className="mt-4 flex flex-col gap-2 text-sm">
+            <Link to="/" className="text-[#e8d3bd] transition hover:translate-x-1 hover:text-white">
+              Home
+            </Link>
+            {NAV_LINKS.map((item) => (
+              <Link key={item.to} to={item.to} className="text-[#e8d3bd] transition hover:translate-x-1 hover:text-white">
+                {item.label}
+              </Link>
+            ))}
           </div>
         </div>
-        <div className="mt-10 flex flex-col gap-3 border-t border-white/10 pt-6 text-sm text-white/70 md:flex-row md:items-center md:justify-between">
-          <p>(c) {new Date().getFullYear()} S.S. Kharote Suvarnakar. All rights reserved.</p>
-          <p>Crafted with precision &amp; purity.</p>
+
+        <div>
+          <h4 className="text-2xl font-semibold text-[#f7e8d4]">Contact</h4>
+          <div className="mt-4 flex flex-col gap-2 text-sm text-[#e7ceb3]">
+            <a href={`tel:${BUSINESS_INFO.phone}`} className="transition hover:text-white">
+              {BUSINESS_INFO.phone}
+            </a>
+            <a href={`mailto:${BUSINESS_INFO.email}`} className="transition hover:text-white">
+              {BUSINESS_INFO.email}
+            </a>
+            <a href={BUSINESS_INFO.mapUrl} target="_blank" rel="noreferrer" className="transition hover:text-white">
+              {BUSINESS_INFO.addressLine}
+            </a>
+            <p>{BUSINESS_INFO.openingHours}</p>
+          </div>
+        </div>
+
+        <div>
+          <h4 className="text-2xl font-semibold text-[#f7e8d4]">Follow</h4>
+          <div className="mt-4 flex items-center gap-3 text-xl">
+            <a
+              href={WHATSAPP_BASE}
+              target="_blank"
+              rel="noreferrer"
+              aria-label="WhatsApp"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-r from-[#7a2e2d] to-[#b5694a] text-white transition hover:scale-105"
+            >
+              <FaWhatsapp />
+            </a>
+            <a
+              href="https://instagram.com"
+              target="_blank"
+              rel="noreferrer"
+              aria-label="Instagram"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-[#f5e6d2] transition hover:bg-white/20"
+            >
+              <FaInstagram />
+            </a>
+            <a
+              href="https://facebook.com"
+              target="_blank"
+              rel="noreferrer"
+              aria-label="Facebook"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-[#f5e6d2] transition hover:bg-white/20"
+            >
+              <FaFacebook />
+            </a>
+          </div>
+          <VisitorCounter />
+        </div>
+      </div>
+
+      <div className="border-t border-[#3e2821] py-4">
+        <div className="mx-auto flex w-full flex-col items-center justify-between gap-3 px-4 text-xs text-[#d7bea5] sm:flex-row sm:px-6 lg:px-12">
+          <p>Copyright {new Date().getFullYear()} {BUSINESS_INFO.name}. All rights reserved.</p>
+          <a href="https://webreich.in" target="_blank" rel="noreferrer">
+            <img src="https://goldrate.webreich.in/goldlogo.png" alt="Gold Rate" className='w-6 h-6' />
+          </a>
+          <a
+            href="https://webreich.in"
+            target="_blank"
+            rel="noreferrer"
+            className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#f3dfc8] transition hover:text-white"
+          >
+            Designed and Developed by WebReich
+          </a>
         </div>
       </div>
     </footer>

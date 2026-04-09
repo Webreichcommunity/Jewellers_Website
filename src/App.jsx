@@ -1,54 +1,44 @@
 import { useEffect, useState } from 'react';
+import { AnimatePresence } from 'framer-motion';
+import { Navigate, Route, Routes } from 'react-router-dom';
+import Layout from './components/Layout';
+import SplashScreen from './components/SplashScreen';
+import ScrollToTop from './components/ScrollToTop';
+import AboutPage from './pages/AboutPage';
+import CollectionsPage from './pages/CollectionsPage';
+import ContactPage from './pages/ContactPage';
+import GalleryPage from './pages/GalleryPage';
+import HomePage from './pages/HomePage';
+import InvestmentsPage from './pages/InvestmentsPage';
 import './App.css';
-import Navbar from './components/Navbar';
-import Hero from './components/Hero';
-import About from './components/About';
-import Categories from './components/Categories';
-import Products from './components/Products';
-import WhyUs from './components/WhyUs';
-import Gallery from './components/Gallery';
-import Testimonials from './components/Testimonials';
-import Contact from './components/Contact';
-import Footer from './components/Footer';
-import Loader from './components/Loader';
-import FloatingActions from './components/FloatingActions';
-import ScrollTop from './components/ScrollTop';
 
 function App() {
-  const [theme, setTheme] = useState('light');
-  const [loading, setLoading] = useState(true);
+  const [showSplash, setShowSplash] = useState(true);
 
   useEffect(() => {
-    const t = setTimeout(() => setLoading(false), 900);
-    return () => clearTimeout(t);
+    const timer = window.setTimeout(() => {
+      setShowSplash(false);
+    }, 1800);
+
+    return () => window.clearTimeout(timer);
   }, []);
 
-  useEffect(() => {
-    document.documentElement.classList.remove('theme-dark', 'theme-light');
-    document.documentElement.classList.add(theme === 'dark' ? 'theme-dark' : 'theme-light');
-  }, [theme]);
-
   return (
-    <div className="lux-shell">
-      <Loader visible={loading} />
-      <Navbar
-        onToggleTheme={() => setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'))}
-        theme={theme}
-      />
-      <main style={{ background: 'var(--beige)', color: 'var(--text)' }}>
-        <Hero />
-        <About />
-        <Categories />
-        <Products />
-        <WhyUs />
-        <Gallery />
-        <Testimonials />
-        <Contact />
-      </main>
-      <Footer />
-      <FloatingActions />
-      <ScrollTop />
-    </div>
+    <>
+      <ScrollToTop />
+      <AnimatePresence>{showSplash ? <SplashScreen visible={showSplash} /> : null}</AnimatePresence>
+      <Routes>
+        <Route path="/" element={<Layout />}>
+          <Route index element={<HomePage />} />
+          <Route path="about" element={<AboutPage />} />
+          <Route path="collections" element={<CollectionsPage />} />
+          <Route path="investments" element={<InvestmentsPage />} />
+          <Route path="gallery" element={<GalleryPage />} />
+          <Route path="contact" element={<ContactPage />} />
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Route>
+      </Routes>
+    </>
   );
 }
 
