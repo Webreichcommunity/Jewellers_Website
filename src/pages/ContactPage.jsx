@@ -1,8 +1,8 @@
 import { useMemo, useState } from 'react';
 import { FaArrowRightLong } from 'react-icons/fa6';
-import Seo from '../components/Seo';
-import SectionHeader from '../components/SectionHeader';
-import { BUSINESS_INFO, SEO_KEYWORDS, WHATSAPP_BASE, getGeneralInquiryLink } from '../data/siteContent';
+import Seo from '../Components/Seo';
+import SectionHeader from '../Components/SectionHeader';
+import { BUSINESS_INFO, SEO_KEYWORDS, WHATSAPP_BASE, getGeneralInquiryLink } from '../Data/siteContent';
 
 function ContactPage() {
  const [form, setForm] = useState({ name: '', phone: '', note: '' });

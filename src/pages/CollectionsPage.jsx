@@ -1,8 +1,8 @@
 import { motion } from 'framer-motion';
 import { FaArrowRightLong } from 'react-icons/fa6';
-import Seo from '../components/Seo';
-import SectionHeader from '../components/SectionHeader';
-import { BUSINESS_INFO, CATEGORY_COLLECTIONS, SEO_KEYWORDS, getProductInquiryLink } from '../data/siteContent';
+import Seo from '../Components/Seo';
+import SectionHeader from '../Components/SectionHeader';
+import { BUSINESS_INFO, CATEGORY_COLLECTIONS, SEO_KEYWORDS, getProductInquiryLink } from '../Data/siteContent';
 
 const MotionArticle = motion.article;
 

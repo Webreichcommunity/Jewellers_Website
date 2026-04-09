@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import { FaFacebook, FaInstagram, FaWhatsapp } from 'react-icons/fa';
 import VisitorCounter from './VisitorCounter';
-import { BUSINESS_INFO, NAV_LINKS, WHATSAPP_BASE } from '../data/siteContent';
+import { BUSINESS_INFO, NAV_LINKS, WHATSAPP_BASE } from '../Data/siteContent';
 
 function Footer() {
   return (
