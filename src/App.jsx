@@ -1,15 +1,15 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence } from 'framer-motion';
 import { Navigate, Route, Routes } from 'react-router-dom';
-import Layout from './Components/Layout';
-import SplashScreen from './Components/SplashScreen';
-import ScrollToTop from './Components/ScrollToTop';
-import AboutPage from './Pages/AboutPage';
-import CollectionsPage from './Pages/CollectionsPage';
-import ContactPage from './Pages/ContactPage';
-import GalleryPage from './Pages/GalleryPage';
-import HomePage from './Pages/HomePage';
-import InvestmentsPage from './Pages/InvestmentsPage';
+import Layout from './components/Layout';
+import SplashScreen from './components/SplashScreen';
+import ScrollToTop from './components/ScrollToTop';
+import AboutPage from './pages/AboutPage';
+import CollectionsPage from './pages/CollectionsPage';
+import ContactPage from './pages/ContactPage';
+import GalleryPage from './pages/GalleryPage';
+import HomePage from './pages/HomePage';
+import InvestmentsPage from './pages/InvestmentsPage';
 import './App.css';
 
 function App() {

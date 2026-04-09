@@ -1,5 +1,5 @@
 import { Helmet } from 'react-helmet-async';
-import { BUSINESS_INFO } from '../Data/siteContent';
+import { BUSINESS_INFO } from '../data/siteContent';
 
 function Seo({ title, description, keywords, path = '/', image = '/logo.png' }) {
   const origin = typeof window !== 'undefined' ? window.location.origin : '';

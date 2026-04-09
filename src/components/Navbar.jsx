@@ -3,7 +3,7 @@ import { Link, NavLink } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { LuMenu, LuX } from 'react-icons/lu';
 import { FaWhatsapp } from 'react-icons/fa';
-import { BUSINESS_INFO, NAV_LINKS, WHATSAPP_BASE } from '../Data/siteContent';
+import { BUSINESS_INFO, NAV_LINKS, WHATSAPP_BASE } from '../data/siteContent';
 
 const MotionHeader = motion.header;
 const MotionDiv = motion.div;

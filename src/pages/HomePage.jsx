@@ -4,8 +4,8 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { LuX } from 'react-icons/lu';
 import { FaArrowRightLong, FaCoins, FaGift } from 'react-icons/fa6';
 import { FaPhoneAlt, FaUsers, FaWallet } from 'react-icons/fa';
-import Seo from '../Components/Seo';
-import SectionHeader from '../Components/SectionHeader';
+import Seo from '../components/Seo';
+import SectionHeader from '../components/SectionHeader';
 import {
   ABOUT_PREVIEW,
   BUSINESS_INFO,
@@ -17,7 +17,7 @@ import {
   SHOP_IMAGES,
   getGeneralInquiryLink,
   getProductInquiryLink,
-} from '../Data/siteContent';
+} from '../data/siteContent';
 
 const pageIcons = {
   '/about': FaUsers,

@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { BUSINESS_INFO } from '../Data/siteContent';
+import { BUSINESS_INFO } from '../data/siteContent';
 
 const MotionDiv = motion.div;
 const MotionImg = motion.img;

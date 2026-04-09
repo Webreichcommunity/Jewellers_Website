@@ -1,9 +1,9 @@
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { FaArrowRightLong } from 'react-icons/fa6';
-import Seo from '../Components/Seo';
-import SectionHeader from '../Components/SectionHeader';
-import { BUSINESS_INFO, FOUNDERS, SEO_KEYWORDS, SHOP_IMAGES, TEAM_MEMBERS } from '../Data/siteContent';
+import Seo from '../components/Seo';
+import SectionHeader from '../components/SectionHeader';
+import { BUSINESS_INFO, FOUNDERS, SEO_KEYWORDS, SHOP_IMAGES, TEAM_MEMBERS } from '../data/siteContent';
 
 const MotionDiv = motion.div;
 

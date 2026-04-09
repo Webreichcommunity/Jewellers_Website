@@ -1,9 +1,9 @@
 import { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { LuX } from 'react-icons/lu';
-import Seo from '../Components/Seo';
-import SectionHeader from '../Components/SectionHeader';
-import { BUSINESS_INFO, GALLERY_IMAGES, SEO_KEYWORDS, SHOP_IMAGES } from '../Data/siteContent';
+import Seo from '../components/Seo';
+import SectionHeader from '../components/SectionHeader';
+import { BUSINESS_INFO, GALLERY_IMAGES, SEO_KEYWORDS, SHOP_IMAGES } from '../data/siteContent';
 
 const MotionDiv = motion.div;
 const MotionImg = motion.img;
