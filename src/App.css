@@ -6,3 +6,13 @@ body {
     font-optical-sizing: auto;
     font-weight: <weight>;
 }
+
+/* Review Marquee Animation */
+@keyframes home-review-marquee {
+    0% {
+        transform: translateX(0);
+    }
+    100% {
+        transform: translateX(-50%);
+    }
+}

@@ -1,9 +1,10 @@
 export const BUSINESS_INFO = {
   name: 'S S Kharote Suvarnakar PVT LTD',
   tagline: 'Timeless Jewellery, Trusted by Generations',
+  siteUrl: 'https://www.sskharotesuvarnakarpvtltd.com/',
   phone: '+917242423726',
   whatsapp: '917242423726',
-  email: 'care@sskharotejewellers.in',
+  email: 'sskharotepvtltd@gmail.com',
   addressLine: 'Gandhi Road, Akola, Maharashtra 444001',
   city: 'Akola',
   state: 'Maharashtra',
@@ -262,29 +263,65 @@ export const GALLERY_IMAGES = [
 
 export const FOUNDERS = [
   {
-    name: 'Shri.Shailesh Kharote',
+    name: 'Mr. Shailesh Kharote',
     role: 'Founder',
-    description:
-      'Built the brand with honesty, hallmark purity, and a reputation for transparent customer-first service.',
+    shortDescription:
+      'Founder of S S Kharote Suvarnakar PVT LTD, known for trusted leadership in jewellery and strong social contribution across Akola.',
+    highlights: [
+      '20+ years in the jewellery field',
+      'Akola Saraf Bazar President (2 terms, unopposed)',
+      'President of Akola Suvarna Samaj',
+      'Member of Vigilance Community, Maharashtra',
+    ],
+    detailedDescription:
+      'Mr. Shailesh Kharote built S S Kharote Suvarnakar PVT LTD with a vision of purity, trust, and long-term relationships with every family. Along with business leadership, he has remained deeply active in social and industry organizations, where he is widely respected for fair practices and service-oriented leadership.',
     image:
       'https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=1400&q=80',
+  },
+  {
+    name: 'Mr. Sunil Kharote',
+    role: 'Founder',
+    shortDescription:
+      'Co-founder of S S Kharote Suvarnakar PVT LTD with 20+ years of experience and strong expertise in customer guidance and jewellery operations.',
+    highlights: [
+      '20+ years in the suvarnakar field',
+      'Co-founder of S S Kharote Suvarnakar PVT LTD',
+      'Strong focus on customer trust and quality standards',
+    ],
+    detailedDescription:
+      'Mr. Sunil Kharote has played a vital role in growing the brand with consistent quality standards and transparent service. His experience and practical approach continue to guide day-to-day excellence in product selection, customer confidence, and long-term business values.',
+    image:
+      'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=1400&q=80',
   },
 ];
 
 export const TEAM_MEMBERS = [
   {
-    name: 'Shri.Amey Kharote',
-    role: 'Director - Business Operations',
-    description: 'Leads operations, client relationships, and transparent service standards.',
+    name: 'Tanmay Kharote',
+    role: 'Director',
+    experience: '10+ years',
+    education: 'BCom, MCom',
+    description: 'Director of S S Kharote Suvarnakar PVT LTD, supporting strategic growth and modern retail planning.',
+    image:
+      'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=1200&q=80',
+  },
+  {
+    name: 'Amey Kharote',
+    role: 'Director',
+    experience: '8+ years',
+    education: 'Gemologist, BCom',
+    description: 'Director of S S Kharote Suvarnakar PVT LTD, focused on jewellery quality, product knowledge, and client experience.',
     image:
       'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=1200&q=80',
   },
   {
-    name: 'Shri.Tanmay Kharote',
-    role: 'Director - Design and Collections',
-    description: 'Curates fresh collection drops balancing heritage and modern luxury.',
+    name: 'Uddhav Kharote',
+    role: 'Director',
+    experience: 'Leadership Team',
+    education: 'Business Management',
+    description: 'Director of S S Kharote Suvarnakar PVT LTD, contributing to operational coordination and customer-first delivery.',
     image:
-      'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=1200&q=80',
+      'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=1200&q=80',
   },
 ];
 
@@ -292,6 +329,13 @@ export const ABOUT_PREVIEW = {
   title: 'Meet the Family Behind the Legacy',
   description:
     'From the founder vision to next-generation leadership, our team blends trust, craftsmanship, and modern service for every family.',
+};
+
+export const KHAROTE_REALTY = {
+  name: 'Kharote Realty',
+  description:
+    'Along with jewellery excellence, we also operate Kharote Realty for construction, real estate, and land properties. This vertical is run under the guidance of S S Kharote Suvarnakar PVT LTD with the same trust-first values.',
+  services: ['Construction projects', 'Real estate consulting', 'Property and land opportunities'],
 };
 
 export const SHOP_IMAGES = [
@@ -325,6 +369,8 @@ export const SHOP_INFO = [
 export const GOOGLE_REVIEW_CONFIG = {
   textQuery: `${BUSINESS_INFO.name}, Gandhi Road, Akola`,
   mapsUrl: BUSINESS_INFO.mapUrl,
+  profileUrl: 'https://share.google/4ms08CzFbxL3NJvVk',
+  writeReviewUrl: 'https://share.google/4ms08CzFbxL3NJvVk',
 };
 
 export const GOOGLE_REVIEW_FALLBACK = [
@@ -371,15 +417,17 @@ export const TESTIMONIALS = [
 ];
 
 export const SEO_KEYWORDS = {
-  home: 'best jewellers in Akola, best jewellers in Maharashtra, gold shop in Akola, S S Kharote Suvarnakar PVT LTD',
+  home:
+    'S S Kharote jewellers, best jewellers in Akola, jewellers in Akola, gold rings in Akola, bridal jewellery Akola, hallmark gold jewellers Maharashtra',
   about:
-    'about S S Kharote Suvarnakar PVT LTD Akola, trusted jeweller in Akola, hallmark jewellers Maharashtra',
+    'about S S Kharote jewellers, founder of S S Kharote Suvarnakar PVT LTD, directors of jewellers in Akola, trusted jeweller in Akola',
   collections:
-    'wedding jewellery Akola, diamond jewellery Akola, gold necklaces Akola, rings and earrings shop Maharashtra',
+    'gold rings in Akola, wedding jewellery Akola, diamond jewellery Akola, gold necklace shop Akola, earrings shop Maharashtra',
   investments:
-    'gold coins Akola, gold biscuits Akola, gold investment jeweller Maharashtra',
-  gallery: 'jewellery gallery Akola, jewellery showroom Maharashtra, bridal jewellery collection',
-  contact: 'S S Kharote Suvarnakar PVT LTD contact, jewellery shop address Akola, jewellers near me Akola',
+    'gold coins in Akola, gold biscuits Akola, gold investment jeweller Maharashtra, buy gold investment products Akola',
+  gallery: 'jewellery gallery Akola, jewellery showroom photos Akola, bridal jewellery collection Maharashtra',
+  contact:
+    'S S Kharote jewellers contact, jewellery shop address Akola, best jewellers near me Akola, jewellers Gandhi Road Akola',
 };
 
 export const NAV_LINKS = [
@@ -426,4 +474,3 @@ export const getGeneralInquiryLink = ({ name = '', phone = '', interest = '', no
   ];
   return `${WHATSAPP_BASE}?text=${encodeURIComponent(lines.join('\n'))}`;
 };
-

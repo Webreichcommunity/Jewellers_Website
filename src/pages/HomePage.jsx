@@ -1,9 +1,9 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { LuX } from 'react-icons/lu';
 import { FaArrowRightLong, FaCoins, FaGift } from 'react-icons/fa6';
-import { FaPhoneAlt, FaUsers, FaWallet } from 'react-icons/fa';
+import { FaPhoneAlt, FaRegStar, FaStar, FaUsers, FaWallet } from 'react-icons/fa';
 import Seo from '../components/Seo';
 import SectionHeader from '../components/SectionHeader';
 import {
@@ -11,6 +11,8 @@ import {
   BUSINESS_INFO,
   CATEGORY_COLLECTIONS,
   GALLERY_IMAGES,
+  GOOGLE_REVIEW_CONFIG,
+  GOOGLE_REVIEW_FALLBACK,
   HOME_PREVIEWS,
   INVESTMENT_PRODUCTS,
   SEO_KEYWORDS,
@@ -27,9 +29,37 @@ const pageIcons = {
   '/contact': FaPhoneAlt,
 };
 
+const GOOGLE_REVIEW_LIMIT = 12;
+
+const getFallbackReviewData = () => ({
+  reviews: GOOGLE_REVIEW_FALLBACK.map((item, index) => ({
+    id: `fallback-${index}`,
+    authorName: item.author_name || 'Google User',
+    rating: Number(item.rating) || 5,
+    relativeTime: item.relative_time_description || 'Recently',
+    text: item.text || 'Great experience with the team.',
+    authorUrl: '',
+  })),
+  mapsUrl: GOOGLE_REVIEW_CONFIG.writeReviewUrl || GOOGLE_REVIEW_CONFIG.profileUrl || GOOGLE_REVIEW_CONFIG.mapsUrl,
+  rating: null,
+  totalRatings: null,
+});
+
+const normalizeGoogleReview = (item, index) => ({
+  id: item.name || `live-${index}`,
+  authorName: item.authorAttribution?.displayName || 'Google User',
+  rating: Number(item.rating) || 5,
+  relativeTime: item.relativePublishTimeDescription || 'Recently',
+  text: item.text?.text || 'Wonderful service and collection.',
+  authorUrl: item.authorAttribution?.uri || '',
+});
+
 function HomePage() {
   const [form, setForm] = useState({ name: '', phone: '', note: '' });
   const [showOffer, setShowOffer] = useState(true);
+  const [googleReviewsData, setGoogleReviewsData] = useState(getFallbackReviewData);
+  const [reviewsLoading, setReviewsLoading] = useState(true);
+  const [pauseReviewScroll, setPauseReviewScroll] = useState(false);
 
   const banners = useMemo(
     () => [
@@ -44,6 +74,7 @@ function HomePage() {
 
   const galleryFive = useMemo(() => [...SHOP_IMAGES, ...GALLERY_IMAGES].slice(0, 5), []);
   const marqueeBanners = [...banners, ...banners];
+  const reviewMarqueeItems = useMemo(() => [...googleReviewsData.reviews, ...googleReviewsData.reviews], [googleReviewsData.reviews]);
 
   const homeContactWhatsappLink = useMemo(
     () =>
@@ -60,6 +91,97 @@ function HomePage() {
     const { name, value } = event.target;
     setForm((prev) => ({ ...prev, [name]: value }));
   };
+
+  useEffect(() => {
+    let mounted = true;
+
+    const loadGoogleReviews = async () => {
+      const apiKey = import.meta.env.VITE_GOOGLE_PLACES_API_KEY?.trim();
+      const configuredPlaceId = import.meta.env.VITE_GOOGLE_PLACE_ID?.trim();
+
+      if (!apiKey) {
+        if (mounted) {
+          setGoogleReviewsData(getFallbackReviewData());
+          setReviewsLoading(false);
+        }
+        return;
+      }
+
+      try {
+        let placeId = configuredPlaceId;
+        let mapsUrl = GOOGLE_REVIEW_CONFIG.writeReviewUrl || GOOGLE_REVIEW_CONFIG.profileUrl || GOOGLE_REVIEW_CONFIG.mapsUrl;
+
+        if (!placeId) {
+          const placeSearchResponse = await fetch('https://places.googleapis.com/v1/places:searchText', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'X-Goog-Api-Key': apiKey,
+              'X-Goog-FieldMask': 'places.id,places.googleMapsUri',
+            },
+            body: JSON.stringify({
+              textQuery: GOOGLE_REVIEW_CONFIG.textQuery,
+              maxResultCount: 1,
+            }),
+          });
+
+          if (placeSearchResponse.ok) {
+            const placeSearchJson = await placeSearchResponse.json();
+            placeId = placeSearchJson?.places?.[0]?.id || '';
+            mapsUrl = placeSearchJson?.places?.[0]?.googleMapsUri || mapsUrl;
+          }
+        }
+
+        if (!placeId) {
+          throw new Error('Place ID unavailable for review fetch.');
+        }
+
+        const placeDetailResponse = await fetch(`https://places.googleapis.com/v1/places/${placeId}`, {
+          method: 'GET',
+          headers: {
+            'Content-Type': 'application/json',
+            'X-Goog-Api-Key': apiKey,
+            'X-Goog-FieldMask': 'id,rating,userRatingCount,reviews,googleMapsUri',
+          },
+        });
+
+        if (!placeDetailResponse.ok) {
+          throw new Error('Failed to fetch place details.');
+        }
+
+        const placeDetailJson = await placeDetailResponse.json();
+        const liveReviews = (placeDetailJson.reviews || [])
+          .map((item, index) => normalizeGoogleReview(item, index))
+          .filter((item) => item.text);
+
+        const fallbackData = getFallbackReviewData();
+        const nextData = {
+          reviews: liveReviews.length ? liveReviews.slice(0, GOOGLE_REVIEW_LIMIT) : fallbackData.reviews,
+          mapsUrl: placeDetailJson.googleMapsUri || mapsUrl || fallbackData.mapsUrl,
+          rating: placeDetailJson.rating ?? null,
+          totalRatings: placeDetailJson.userRatingCount ?? null,
+        };
+
+        if (mounted) {
+          setGoogleReviewsData(nextData);
+        }
+      } catch (error) {
+        if (mounted) {
+          setGoogleReviewsData(getFallbackReviewData());
+        }
+      } finally {
+        if (mounted) {
+          setReviewsLoading(false);
+        }
+      }
+    };
+
+    loadGoogleReviews();
+
+    return () => {
+      mounted = false;
+    };
+  }, []);
 
   return (
     <>
@@ -132,6 +254,98 @@ function HomePage() {
               ))}
             </motion.div>
           </div>
+        </section>
+
+        <section className="rounded-[2rem] border border-[#d6b892]/60 bg-gradient-to-br from-[#fffaf3] via-[#f8ebd9] to-[#fceddb] p-4 sm:p-6">
+          <div className="flex flex-wrap items-end justify-between gap-3">
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#7a2e2d]">Google Reviews</p>
+              <h2 className="mt-1 text-3xl text-velvet-900 sm:text-4xl">Real Customer Feedback</h2>
+              <p className="mt-2 text-sm text-velvet-700">
+                Reviews from our Google Business Profile, highlighted in a live scrolling showcase.
+              </p>
+              {googleReviewsData.rating ? (
+                <p className="mt-1 text-xs font-semibold uppercase tracking-[0.14em] text-[#7a2e2d]">
+                  {googleReviewsData.rating.toFixed(1)} Rating
+                  {googleReviewsData.totalRatings ? ` from ${googleReviewsData.totalRatings}+ customers` : ''}
+                </p>
+              ) : null}
+            </div>
+
+            <a
+              href={googleReviewsData.mapsUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-2 rounded-full bg-[#2d1a15] px-5 py-2 text-sm font-semibold text-white transition-all duration-300 hover:bg-[#7a2e2d] hover:shadow-lg"
+            >
+              Write a Review <FaArrowRightLong className="text-xs" />
+            </a>
+          </div>
+
+          <div
+            className="relative mt-6 overflow-hidden rounded-xl"
+            onMouseEnter={() => setPauseReviewScroll(true)}
+            onMouseLeave={() => setPauseReviewScroll(false)}
+          >
+            {/* Gradient backdrop for smooth scrolling effect */}
+            {/* <div className="absolute inset-y-0 left-0 z-10 w-8 bg-gradient-to-r from-[#fffaf3] to-transparent pointer-events-none" />
+            <div className="absolute inset-y-0 right-0 z-10 w-8 bg-gradient-to-l from-[#fffaf3] to-transparent pointer-events-none" /> */}
+
+            {reviewsLoading ? (
+              <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                {Array.from({ length: 3 }).map((_, index) => (
+                  <article key={index} className="rounded-2xl border border-[#d7bea8] bg-white/80 p-4">
+                    <div className="h-4 w-28 animate-pulse rounded bg-[#ead7c2]" />
+                    <div className="mt-2 h-3 w-20 animate-pulse rounded bg-[#f0e3d2]" />
+                    <div className="mt-4 h-3 w-full animate-pulse rounded bg-[#f0e3d2]" />
+                    <div className="mt-2 h-3 w-[88%] animate-pulse rounded bg-[#f0e3d2]" />
+                  </article>
+                ))}
+              </div>
+            ) : (
+              <div
+                className="flex w-max gap-4 py-2"
+                style={{
+                  animation: `home-review-marquee ${Math.max(30, googleReviewsData.reviews.length * 8)}s linear infinite`,
+                  animationPlayState: pauseReviewScroll ? 'paused' : 'running',
+                  transition: 'animation-play-state 0.3s ease-in-out',
+                }}
+              >
+                {reviewMarqueeItems.map((review, index) => (
+                  <article
+                    key={`${review.id}-${index}`}
+                    className="group min-w-[280px] max-w-[280px] flex-shrink-0 rounded-2xl border-2 border-[#d7bea8] bg-gradient-to-br from-white/95 to-white/80 p-5 shadow-sm transition-all duration-300 hover:shadow-lg hover:border-[#c57d49] sm:min-w-[320px] sm:max-w-[320px]"
+                  >
+                    <div className="flex items-start justify-between gap-2">
+                      <div className="flex-1">
+                        <p className="text-base font-semibold text-velvet-900 line-clamp-1">{review.authorName}</p>
+                        <p className="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#8b5a3a] mt-1">{review.relativeTime}</p>
+                      </div>
+                    </div>
+                    <div className="mt-3 flex items-center gap-1 text-[#d19a56]">
+                      {Array.from({ length: 5 }).map((_, starIndex) =>
+                        starIndex < Math.round(review.rating) ? (
+                          <FaStar key={starIndex} className="text-sm transition-transform duration-300 group-hover:scale-110" />
+                        ) : (
+                          <FaRegStar key={starIndex} className="text-sm opacity-50" />
+                        ),
+                      )}
+                    </div>
+                    <p className="mt-4 text-sm leading-6 text-velvet-700 line-clamp-4 group-hover:line-clamp-none transition-all duration-300">
+                      {review.text}
+                    </p>
+                  </article>
+                ))}
+              </div>
+            )}
+          </div>
+
+          {/* Scroll indicator */}
+          {!reviewsLoading && (
+            <p className="mt-4 text-center text-xs text-[#8b5a3a] font-semibold uppercase tracking-[0.1em]">
+              Hover to pause • Scroll continuously
+            </p>
+          )}
         </section>
 
         <section className="rounded-[2rem] border border-[#d6b892]/60 bg-gradient-to-br from-white/80 via-[#f8ecdc]/70 to-white/80 p-4 sm:p-6">
