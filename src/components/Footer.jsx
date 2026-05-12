@@ -63,7 +63,7 @@ function Footer() {
               <FaWhatsapp />
             </a>
             <a
-              href="https://instagram.com"
+              href="https://www.instagram.com/sskharote__/"
               target="_blank"
               rel="noreferrer"
               aria-label="Instagram"
@@ -72,7 +72,7 @@ function Footer() {
               <FaInstagram />
             </a>
             <a
-              href="https://facebook.com"
+              href="https://www.facebook.com/sskharoteakola/"
               target="_blank"
               rel="noreferrer"
               aria-label="Facebook"
@@ -81,7 +81,7 @@ function Footer() {
               <FaFacebook />
             </a>
           </div>
-          <VisitorCounter />
+          {/* <VisitorCounter /> */}
         </div>
       </div>
 

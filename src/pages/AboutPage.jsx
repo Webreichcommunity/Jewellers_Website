@@ -39,7 +39,7 @@ function AboutPage() {
               viewport={{ once: true }}
               className="overflow-hidden rounded-3xl border border-[#d6baa1] bg-white/85"
             >
-              <img src={FOUNDERS[0].image} alt={FOUNDERS[0].name} loading="lazy" className="h-80 w-full object-cover" />
+              <img src={FOUNDERS[0].image} alt={FOUNDERS[0].name} loading="lazy" className="h-auto w-full object-cover" />
               <div className="p-5 sm:p-6">
                 <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#7a2e2d]">{FOUNDERS[0].role}</p>
                 <h2 className="mt-1 text-4xl text-velvet-900">{FOUNDERS[0].name}</h2>
@@ -85,7 +85,7 @@ function AboutPage() {
                   whileHover={{ y: -4 }}
                   className="overflow-hidden rounded-3xl border border-[#dcc4ae] bg-white/80"
                 >
-                  <img src={founder.image} alt={founder.name} loading="lazy" className="h-56 w-full object-cover" />
+                  <img src={founder.image} alt={founder.name} loading="lazy" className="h-auto w-full object-cover" />
                   <div className="p-4 sm:p-5">
                     <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#7a2e2d]">{founder.role}</p>
                     <h3 className="mt-1 text-3xl text-velvet-900">{founder.name}</h3>
@@ -132,7 +132,7 @@ function AboutPage() {
                 transition={{ delay: index * 0.08 }}
                 className="overflow-hidden rounded-3xl border border-[#dcc4ae] bg-white/75"
               >
-                <img src={member.image} alt={member.name} loading="lazy" className="h-56 w-full object-cover" />
+                <img src={member.image} alt={member.name} loading="lazy" className="h-auto w-full object-cover" />
                 <div className="p-4">
                   <h3 className="text-3xl text-velvet-900">{member.name}</h3>
                   <p className="text-sm font-semibold text-[#7a2e2d]">{member.role}</p>

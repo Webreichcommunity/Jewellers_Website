@@ -13,7 +13,6 @@ function Layout() {
         <div className="absolute right-0 top-32 h-[34rem] w-[34rem] rounded-full bg-[#7a4731]/15 blur-[120px]" />
         <div className="absolute bottom-0 left-[22%] h-[26rem] w-[26rem] rounded-full bg-[#d9a97b]/22 blur-[100px]" />
       </div>
-
       <Navbar />
 
       <MotionMain

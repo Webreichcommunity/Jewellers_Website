@@ -276,7 +276,7 @@ export const FOUNDERS = [
     detailedDescription:
       'Mr. Shailesh Kharote built S S Kharote Suvarnakar PVT LTD with a vision of purity, trust, and long-term relationships with every family. Along with business leadership, he has remained deeply active in social and industry organizations, where he is widely respected for fair practices and service-oriented leadership.',
     image:
-      'https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=1400&q=80',
+      '/sailash_kharote.png',
   },
   {
     name: 'Mr. Sunil Kharote',
@@ -291,7 +291,7 @@ export const FOUNDERS = [
     detailedDescription:
       'Mr. Sunil Kharote has played a vital role in growing the brand with consistent quality standards and transparent service. His experience and practical approach continue to guide day-to-day excellence in product selection, customer confidence, and long-term business values.',
     image:
-      'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=1400&q=80',
+      '/sunil_kharote.png',
   },
 ];
 
@@ -303,7 +303,7 @@ export const TEAM_MEMBERS = [
     education: 'BCom, MCom',
     description: 'Director of S S Kharote Suvarnakar PVT LTD, supporting strategic growth and modern retail planning.',
     image:
-      'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=1200&q=80',
+      '/tanmay_kharote.png',
   },
   {
     name: 'Amey Kharote',
@@ -312,7 +312,7 @@ export const TEAM_MEMBERS = [
     education: 'Gemologist, BCom',
     description: 'Director of S S Kharote Suvarnakar PVT LTD, focused on jewellery quality, product knowledge, and client experience.',
     image:
-      'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=1200&q=80',
+      '/amey_kharote.png',
   },
   {
     name: 'Uddhav Kharote',
@@ -321,7 +321,7 @@ export const TEAM_MEMBERS = [
     education: 'Business Management',
     description: 'Director of S S Kharote Suvarnakar PVT LTD, contributing to operational coordination and customer-first delivery.',
     image:
-      'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=1200&q=80',
+      '/uddhav_kharote.png',
   },
 ];
 

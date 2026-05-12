@@ -192,7 +192,7 @@ function HomePage() {
         path="/"
       />
 
-      <AnimatePresence>
+      {/* <AnimatePresence>
         {showOffer ? (
           <motion.div
             initial={{ opacity: 0 }}
@@ -227,7 +227,7 @@ function HomePage() {
             </motion.article>
           </motion.div>
         ) : null}
-      </AnimatePresence>
+      </AnimatePresence> */}
 
       <div className="space-y-8 sm:space-y-10">
         <section className="relative overflow-hidden rounded-[2rem] border border-[#b78964] bg-gradient-to-br from-[#1b100d] via-[#241511] to-[#130a08] px-4 py-8 text-[#f5e7d8] sm:px-6 sm:py-10 lg:px-10">
